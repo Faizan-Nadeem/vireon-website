@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — Vireon</title>
 <meta name="description" content="Get in touch with Vireon to start your next web, mobile, or software project.">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,11 +46,11 @@
       </p>
 
       <div class="mt-10 space-y-4 font-mono text-sm">
-        <a href="mailto:hello@vireon.com" class="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
+        <a href="mailto:hello@vireonhq.com" class="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
           <span class="w-9 h-9 rounded-full bg-white/8 border border-white/10 flex items-center justify-center">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
           </span>
-          hello@vireon.com
+          hello@vireonhq.com
         </a>
         <div class="flex items-center gap-3 text-white/80">
           <span class="w-9 h-9 rounded-full bg-white/8 border border-white/10 flex items-center justify-center">
@@ -60,41 +61,34 @@
       </div>
     </div>
 
-    <form id="contact-form" class="reveal bg-white rounded-2xl p-8 sm:p-10 border border-white/10">
+    <form id="contact-form" action="https://formsubmit.co/hello@vireonhq.com" method="POST" class="reveal bg-white rounded-2xl p-8 sm:p-10 border border-white/10">
       <div class="space-y-5">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="New project inquiry from Vireon website">
+
         <div>
           <label class="font-mono text-xs text-[var(--muted)] tracking-wide">NAME</label>
-          <input required type="text" id="cf-name" class="mt-2 w-full rounded-lg border border-[#E3E7EC] px-4 py-3 text-sm focus:outline-none focus:border-[var(--teal)] transition-colors" placeholder="Your name">
+          <input required type="text" id="cf-name" name="name" class="mt-2 w-full rounded-lg border border-[#E3E7EC] px-4 py-3 text-sm focus:outline-none focus:border-[var(--teal)] transition-colors" placeholder="Your name">
         </div>
         <div>
           <label class="font-mono text-xs text-[var(--muted)] tracking-wide">EMAIL</label>
-          <input required type="email" id="cf-email" class="mt-2 w-full rounded-lg border border-[#E3E7EC] px-4 py-3 text-sm focus:outline-none focus:border-[var(--teal)] transition-colors" placeholder="you@company.com">
+          <input required type="email" id="cf-email" name="email" class="mt-2 w-full rounded-lg border border-[#E3E7EC] px-4 py-3 text-sm focus:outline-none focus:border-[var(--teal)] transition-colors" placeholder="you@company.com">
         </div>
         <div>
           <label class="font-mono text-xs text-[var(--muted)] tracking-wide">WHAT ARE YOU BUILDING?</label>
-          <textarea required id="cf-message" rows="4" class="mt-2 w-full rounded-lg border border-[#E3E7EC] px-4 py-3 text-sm focus:outline-none focus:border-[var(--teal)] transition-colors resize-none" placeholder="Tell us a bit about your project..."></textarea>
+          <textarea required id="cf-message" name="message" rows="4" class="mt-2 w-full rounded-lg border border-[#E3E7EC] px-4 py-3 text-sm focus:outline-none focus:border-[var(--teal)] transition-colors resize-none" placeholder="Tell us a bit about your project..."></textarea>
         </div>
         <button type="submit" class="w-full btn-gold rounded-full px-8 py-3.5 font-semibold text-sm" style="color:var(--navy-deep);">
           Send message
         </button>
-        <p class="font-mono text-[11px] text-[var(--muted)] text-center">Opens your email client with this pre-filled — we reply within 1 business day.</p>
+        <p class="font-mono text-[11px] text-[var(--muted)] text-center">We reply within 1 business day.</p>
       </div>
     </form>
 
   </div>
 </section>
 
-<script>
-  document.getElementById('contact-form').addEventListener('submit', function(e){
-    e.preventDefault();
-    const name = document.getElementById('cf-name').value;
-    const email = document.getElementById('cf-email').value;
-    const message = document.getElementById('cf-message').value;
-    const subject = encodeURIComponent('New project inquiry from ' + name);
-    const body = encodeURIComponent(message + '\n\n— ' + name + ' (' + email + ')');
-    window.location.href = 'mailto:hello@vireon.com?subject=' + subject + '&body=' + body;
-  });
-</script>
 <footer class="bg-[var(--navy-deep)] py-10 px-6">
   <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
     <div class="flex items-center gap-2">
